@@ -1,0 +1,479 @@
+.hero {
+  --door: clamp(230px, min(27vw, 45svh), 460px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  background: var(--color-violet);
+  color: #fff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 3vw;
+  min-height: inherit;
+}
+
+.copy {
+  align-self: center;
+  padding-block: 96px calc(9svh + 38px);
+}
+
+/* Light behind the door. Everything here moves with transform and opacity only. */
+.light {
+  position: absolute;
+  z-index: -2;
+  left: 75.5%;
+  top: 46%;
+  width: 0;
+  height: 0;
+}
+
+.rays,
+.glow {
+  position: absolute;
+  width: 240vmax;
+  height: 240vmax;
+  left: -120vmax;
+  top: -120vmax;
+}
+
+.rays {
+  background: repeating-conic-gradient(var(--color-violet-bright) 0 9deg, transparent 9deg 20deg);
+  opacity: 0.72;
+  animation: turn 160s linear infinite;
+}
+
+.glow {
+  background: radial-gradient(circle, #ecdcff 0, #a562ff 11%, rgb(90 20 200 / 0) 36%);
+  opacity: 0.4;
+  transform: scale(0.8);
+  transition:
+    opacity 700ms ease-out,
+    transform 900ms var(--ease-swap);
+}
+
+.hero[data-phase="open"] .glow {
+  opacity: 0.95;
+  transform: none;
+}
+
+.streak {
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  width: 78px;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--color-lime);
+  transform-origin: 8px 50%;
+  transform: rotate(var(--angle)) translateX(20vmax) scale(0);
+}
+
+.hero[data-phase="open"] .streak {
+  animation: burst 800ms 120ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.floor {
+  position: absolute;
+  z-index: -1;
+  /* Wider and deeper than the screen, so no edge shows during the walk. */
+  inset: auto -60vw -60svh;
+  height: calc(11% + 38px + 60svh);
+  background: var(--color-deep);
+}
+
+/* The door */
+.stage {
+  position: relative;
+  width: var(--door);
+  height: calc(var(--door) * 1.62);
+  margin: 100px auto calc(6.4% + 30px);
+  perspective: 1300px;
+}
+
+.frame {
+  position: absolute;
+  inset: -20px -20px 0;
+  border-radius: 30px 30px 0 0;
+  background: var(--color-lime);
+  box-shadow:
+    inset 0 0 0 5px #d4ff63,
+    0 0 0 7px var(--color-violet-edge);
+}
+
+.inside {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 14px 14px 0 0;
+  background: radial-gradient(circle at 50% 34%, #fff 0, #efffc4 34%, #c9f75b 100%);
+}
+
+/* He steps aside as the visitor walks in. */
+.aside {
+  position: absolute;
+  inset: 0;
+  transform: translate(calc(var(--step-aside, 0) * -115%), calc(var(--step-aside, 0) * 6%)) rotate(calc(var(--step-aside, 0) * -14deg));
+}
+
+.buddy {
+  position: absolute;
+  left: 0;
+  bottom: 43%;
+  width: 98%;
+  transform: translateY(112%) rotate(9deg);
+  transform-origin: 40% 100%;
+}
+
+.buddy img {
+  width: 100%;
+  height: auto;
+  transform: translate(calc(var(--lean-x, 0) * 14px), calc(var(--lean-y, 0) * 6px)) rotate(calc(var(--lean-x, 0) * 5deg));
+  transform-origin: 40% 100%;
+  transition: transform 300ms ease-out;
+}
+
+.hero[data-phase="open"] .buddy {
+  transform: none;
+  transition: transform 900ms 260ms var(--ease-pop);
+}
+
+.panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: var(--color-violet-bright);
+  box-shadow: inset 0 0 0 5px #4b0fae;
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 11% 12%;
+  border-radius: 12px;
+  background: #6419d8;
+  box-shadow:
+    inset 0 6px 0 #4b0fae,
+    0 4px 0 var(--color-lilac);
+}
+
+.top {
+  top: 0;
+  height: 56%;
+  border-radius: 14px 14px 0 0;
+  transform-origin: 100% 50%;
+  transition: transform 380ms ease-in;
+}
+
+.hero[data-phase="open"] .top {
+  transform: rotateY(112deg);
+  transition: transform 900ms var(--ease-swing);
+}
+
+.lower {
+  position: absolute;
+  inset: 0;
+  transform-origin: 100% 50%;
+  transform: rotateY(calc(var(--lower-door, 0) * 112deg));
+}
+
+.bottom {
+  bottom: 0;
+  height: 45%;
+}
+
+.plate {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  padding: 0.55em 0.9em 0.35em;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--color-violet);
+  box-shadow: 0 5px 0 var(--color-violet-edge);
+  font: 800 calc(var(--door) * 0.085) / 1.2 var(--font-display);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.knob {
+  position: absolute;
+  left: 4.5%;
+  bottom: 12%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-lime);
+  box-shadow: 0 4px 0 var(--color-lime-edge);
+}
+
+.sill {
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: 54.4%;
+  height: 20px;
+  border-radius: 8px;
+  background: var(--color-lilac);
+  box-shadow: 0 6px 0 var(--color-violet-edge);
+}
+
+.toran {
+  position: absolute;
+  z-index: 2;
+  left: -4%;
+  top: -16px;
+  width: 108%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: var(--garland, 1);
+}
+
+.leaf {
+  transform-origin: 0 0;
+}
+
+.hero:not([data-phase="closed"]) .leaf {
+  animation: sway 1.5s ease-out both;
+}
+
+.bell {
+  position: absolute;
+  left: calc(-1 * clamp(106px, 8vw, 124px));
+  top: 43%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 96px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 7px 0 var(--color-violet-edge);
+  cursor: pointer;
+}
+
+.bell i {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-lime);
+  box-shadow: 0 5px 0 var(--color-lime-edge);
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out;
+}
+
+.bell:hover i {
+  transform: scale(1.07);
+}
+
+.bell:active i {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--color-lime-edge);
+}
+
+.bell i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 4px solid var(--color-lime);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.hero[data-phase="ringing"] .bell {
+  animation: shake 340ms 2;
+}
+
+.hero[data-phase="ringing"] .bell i::after {
+  animation: ripple 700ms ease-out;
+}
+
+.hint {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 7px 13px 4px;
+  border-radius: 12px;
+  background: var(--color-deep);
+  color: #fff;
+  font: 800 1rem/1.3 var(--font-display);
+  white-space: nowrap;
+  transition: opacity 200ms ease-out;
+}
+
+.hint::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  translate: -50% -1px;
+  border: 7px solid transparent;
+  border-top-color: var(--color-deep);
+}
+
+.hero[data-phase="open"] .hint {
+  opacity: 0;
+}
+
+.bubble {
+  position: absolute;
+  z-index: 3;
+  right: 64%;
+  top: 6%;
+  width: max-content;
+  padding: 15px 20px 11px;
+  border-radius: 22px 22px 4px 22px;
+  background: #fff;
+  color: var(--color-deep);
+  font: 800 clamp(1.0625rem, 1.8vw, 1.625rem) / 1.05 var(--font-display);
+  transition: opacity 200ms ease-out;
+  transform: scale(0);
+  transform-origin: 100% 100%;
+}
+
+.hero[data-phase="open"] .bubble {
+  transform: none;
+  transition: transform 500ms 850ms var(--ease-pop), opacity 200ms ease-out;
+}
+
+[data-walking="true"] .bubble,
+[data-walking="true"] .comeIn {
+  opacity: 0;
+}
+
+.comeIn {
+  display: none;
+  position: absolute;
+  left: clamp(1rem, 4vw, 3.5rem);
+  bottom: 56px;
+  font-weight: 600;
+  transition: opacity 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 821px) and (min-height: 700px) {
+  .comeIn {
+    display: block;
+  }
+}
+
+.mat {
+  position: absolute;
+  z-index: -1;
+  left: -17%;
+  right: -17%;
+  bottom: -34px;
+  height: 34px;
+  background: var(--color-lime);
+  clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%);
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes burst {
+  0% {
+    transform: rotate(var(--angle)) translateX(20vmax) scale(0.3, 1);
+  }
+  35% {
+    transform: rotate(var(--angle)) translateX(29vmax) scale(1);
+  }
+  100% {
+    transform: rotate(var(--angle)) translateX(44vmax) scale(0.4, 0);
+  }
+}
+
+@keyframes sway {
+  0% {
+    transform: none;
+  }
+  18% {
+    transform: rotate(13deg);
+  }
+  40% {
+    transform: rotate(-9deg);
+  }
+  62% {
+    transform: rotate(5deg);
+  }
+  82% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes shake {
+  25% {
+    transform: rotate(-5deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
+
+@media (max-width: 820px) {
+  .hero {
+    --door: min(56vw, 260px);
+    min-height: 100svh;
+  }
+  .grid {
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .copy {
+    padding-block: 100px 0;
+  }
+  .stage {
+    align-self: end;
+    margin: 58px 9vw 74px auto;
+  }
+  .light {
+    left: 60%;
+    top: 74%;
+  }
+  .floor {
+    height: calc(9% + 38px + 60svh);
+  }
+  .bubble {
+    right: 68%;
+    top: 3%;
+    padding: 12px 15px 8px;
+  }
+  .bell {
+    left: -102px;
+    top: 50%;
+  }
+  .streak {
+    width: 48px;
+    height: 12px;
+  }
+}
+
+/* The plate and knob are on the outside of the door, so they vanish once it has turned past us. */
+.plate,
+.knob {
+  transition: opacity 0s 130ms;
+}
+
+.hero[data-phase="open"] :is(.plate, .knob) {
+  opacity: 0;
+  transition: opacity 0s 260ms;
+}

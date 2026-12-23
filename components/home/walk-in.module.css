@@ -1,0 +1,35 @@
+/* Without enough height, or with reduced motion, the door and the room simply follow each other. */
+.stage {
+  position: relative;
+}
+
+.inside {
+  background: linear-gradient(#ece3ff, #f8f5ff);
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+  .track {
+    height: 330svh;
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    background: #ece3ff;
+  }
+  .outside,
+  .inside {
+    position: absolute;
+    inset: 0;
+  }
+  .scene {
+    height: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 540px) and (max-width: 820px) {
+  .track {
+    height: 270svh;
+  }
+}

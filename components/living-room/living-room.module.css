@@ -1,0 +1,156 @@
+.room {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  grid-template-rows: minmax(auto, 1fr) auto auto minmax(0, 0.3fr);
+  grid-template-areas: "intro view" "picker view" "about view" ". view";
+  column-gap: 2vw;
+  height: 100%;
+  min-height: 560px;
+  padding-block: 108px 24px;
+}
+
+.intro,
+.picker,
+.about {
+  opacity: var(--words, 1);
+}
+
+.intro {
+  grid-area: intro;
+  align-self: end;
+}
+
+.title {
+  font-size: clamp(2.375rem, min(5.4vw, 9.4svh), 5.25rem);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+}
+
+.lead {
+  max-width: 34ch;
+  margin-top: 18px;
+  font-size: var(--text-lead);
+  font-weight: 500;
+}
+
+.picker {
+  grid-area: picker;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 460px;
+  margin-top: 26px;
+}
+
+.goal {
+  min-height: 54px;
+  padding: 8px 14px 5px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 0 #d5c4fb;
+  font: 700 1.0625rem/1.15 var(--font-display);
+  cursor: pointer;
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out,
+    background-color 200ms ease-out;
+}
+
+.goal:hover {
+  background: #faf7ff;
+}
+
+.goal:active,
+.goal[aria-pressed="true"] {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--color-lime-edge);
+}
+
+.goal[aria-pressed="true"] {
+  background: var(--color-lime);
+}
+
+.about {
+  grid-area: about;
+  max-width: 460px;
+}
+
+.text {
+  min-height: 3.1em;
+  margin-block: 22px 22px;
+  font-weight: 500;
+}
+
+.view {
+  position: relative;
+  grid-area: view;
+  min-height: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.view:active {
+  cursor: grabbing;
+}
+
+.still,
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+.still {
+  object-fit: contain;
+}
+
+.still[data-on="true"],
+.canvas[data-on="true"] {
+  opacity: 1;
+}
+
+/* Short laptop screens */
+@media (min-width: 821px) and (max-height: 800px) {
+  .room {
+    padding-block: 98px 12px;
+  }
+  .lead {
+    display: none;
+  }
+  .picker {
+    margin-top: 20px;
+  }
+  .text {
+    margin-block: 14px;
+  }
+}
+
+@media (max-width: 820px) {
+  .room {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "intro" "view" "picker" "about";
+    padding-block: 112px 18px;
+  }
+  .lead,
+  .cta {
+    display: none;
+  }
+  .title {
+    font-size: clamp(2.125rem, 10vw, 3.75rem);
+  }
+  .picker {
+    max-width: none;
+    margin-top: 0;
+  }
+  .view {
+    margin-inline: calc(-1 * clamp(1rem, 4vw, 3.5rem));
+  }
+  .text {
+    margin-block: 16px 0;
+  }
+}

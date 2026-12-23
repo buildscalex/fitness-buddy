@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-violet: #5a14c8;
+  --color-violet-bright: #7a2bf0;
+  --color-violet-edge: #3b0a8c;
+  --color-lilac: #9a5bff;
+  --color-deep: #24064f;
+  --color-lime: #b9f51d;
+  --color-lime-edge: #6d9a00;
+  --color-mist: #f1ebff;
+
+  --font-display: var(--font-baloo), var(--font-gujarati), system-ui, sans-serif;
+  --font-body: var(--font-figtree), system-ui, sans-serif;
+
+  --text-hero: clamp(2.75rem, 7.1vw, 7rem);
+  --text-title: clamp(2rem, 4vw, 3.5rem);
+  --text-lead: clamp(1.0625rem, 1.5vw, 1.3125rem);
+
+  --radius-input: 14px;
+  --radius-button: 18px;
+  --radius-panel: 28px;
+
+  --ease-swap: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-pop: cubic-bezier(0.2, 1.5, 0.4, 1);
+  --ease-swing: cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: #fff;
+    color: var(--color-deep);
+    font: 400 1.0625rem/1.55 var(--font-body);
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-deep);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #fff;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-deep);
+  }
+}
+
+@utility gutter {
+  padding-inline: clamp(1rem, 4vw, 3.5rem);
+}
+
+/* The main button. It has a solid edge and sinks when pressed. */
+@utility push-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 14px 28px;
+  border-radius: var(--radius-button);
+  background: var(--color-lime);
+  color: var(--color-deep);
+  font: 800 1.1875rem/1.2 var(--font-display);
+  text-align: center;
+  box-shadow: 0 7px 0 var(--color-lime-edge);
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 0 var(--color-lime-edge);
+  }
+  &:active {
+    transform: translateY(6px);
+    box-shadow: 0 1px 0 var(--color-lime-edge);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

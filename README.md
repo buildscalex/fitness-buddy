@@ -27,6 +27,11 @@ Open http://localhost:3000
 | components/plans | Sample plans as weeks of doorbells |
 | components/questions | Common questions |
 | components/booking | The booking form (demo, sends nothing) and the Send button |
+| components/services-page | The lift panel and the six floors |
+| components/about | The three locks |
+| components/contact | The lobby board |
+| components/not-found | The open door with nobody home |
+| lib/service-details.ts | Longer texts for the Services page |
 | lib/booking.ts | Checks the form answers |
 | lib/services.ts | Names and texts of the services |
 | assets/services | The six service photos (AI-made examples) |

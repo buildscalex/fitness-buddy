@@ -1,8 +1,19 @@
 import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { Booking } from "@/components/booking/booking";
+import { PageIntro } from "@/components/page-intro";
+import { Floors } from "@/components/services-page/floors";
 
-export const metadata: Metadata = { title: "Services" };
+export const metadata: Metadata = {
+  title: "Services",
+  description: "Concept demo. Six kinds of personal training at home in Ahmedabad.",
+};
 
 export default function ServicesPage() {
-  return <PlaceholderPage title="Services" text="Six kinds of training at home. This page comes in build step 7." />;
+  return (
+    <>
+      <PageIntro title="Six services. Pick your floor.">Every session happens at your home, with one trainer and a plan made for you. Not sure which one fits? Your buddy helps you choose.</PageIntro>
+      <Floors />
+      <Booking />
+    </>
+  );
 }

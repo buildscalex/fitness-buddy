@@ -38,7 +38,7 @@ export function BookBar() {
       inert={!show}
       className={`fixed inset-x-0 bottom-0 z-30 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] transition-transform duration-200 ease-swap md:hidden ${show ? "" : "translate-y-[130%]"}`}
     >
-      <Link href={site.cta.href} className="push-button w-full">
+      <Link href="#book" className="push-button w-full">
         {site.cta.label}
       </Link>
     </div>

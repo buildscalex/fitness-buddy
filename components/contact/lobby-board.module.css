@@ -1,0 +1,92 @@
+.section {
+  padding-block: clamp(80px, 10vw, 140px) clamp(48px, 6vw, 80px);
+  background: #fff;
+}
+
+.wrap {
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 0.7fr) minmax(0, 1fr);
+  gap: 20px clamp(32px, 6vw, 96px);
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.title {
+  max-width: 8ch;
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.note {
+  max-width: 34ch;
+}
+
+.board {
+  position: relative;
+  grid-area: 1 / 2 / 3 / 3;
+  padding: 30px;
+  border-radius: var(--radius-panel);
+  background: var(--color-deep);
+  box-shadow: 0 10px 0 #0f0226;
+}
+
+/* The four screws that hold the board. */
+.board::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  background:
+    radial-gradient(circle, #6d4bb0 5px, #0000 5.5px) 0 0 / 12px 12px no-repeat,
+    radial-gradient(circle, #6d4bb0 5px, #0000 5.5px) 100% 0 / 12px 12px no-repeat,
+    radial-gradient(circle, #6d4bb0 5px, #0000 5.5px) 0 100% / 12px 12px no-repeat,
+    radial-gradient(circle, #6d4bb0 5px, #0000 5.5px) 100% 100% / 12px 12px no-repeat;
+}
+
+.board dl {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 20px;
+  min-height: 76px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.row dt {
+  font: 800 1.625rem/1 var(--font-display);
+}
+
+.row dd {
+  margin: 0;
+  line-height: 1.35;
+}
+
+@media (max-width: 820px) {
+  .wrap {
+    grid-template: none / minmax(0, 1fr);
+  }
+  .title {
+    max-width: none;
+  }
+  .board {
+    grid-area: auto;
+    order: 1;
+    margin-inline: -4px;
+    padding: 28px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

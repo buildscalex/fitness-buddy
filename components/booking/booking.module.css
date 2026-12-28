@@ -44,6 +44,11 @@
   padding-top: clamp(80px, 10vw, 140px);
 }
 
+/* At the top of a page it needs room for the header. */
+.copy:has(h1) {
+  padding-top: clamp(120px, 11vw, 150px);
+}
+
 .title {
   max-width: 8ch;
   font-size: clamp(2.75rem, 6.4vw, 6rem);

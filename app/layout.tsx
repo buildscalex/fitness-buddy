@@ -6,7 +6,8 @@ import { BookBar } from "@/components/book-bar";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const baloo = localFont({ src: "./fonts/baloo-bhai-2.woff2", weight: "400 800", variable: "--font-baloo" });
+// Both Latin files are cut down to the letters and weights the site uses (Baloo 700 to 800, Figtree 400 to 700).
+const baloo = localFont({ src: "./fonts/baloo-bhai-2.woff2", weight: "700 800", variable: "--font-baloo" });
 // This file holds only the Gujarati letters the site uses. New words need a new font file.
 const balooGujarati = localFont({
   src: "./fonts/baloo-bhai-2-gujarati.woff2",
@@ -15,7 +16,7 @@ const balooGujarati = localFont({
   preload: false,
   adjustFontFallback: false,
 });
-const figtree = localFont({ src: "./fonts/figtree.woff2", weight: "300 900", variable: "--font-figtree" });
+const figtree = localFont({ src: "./fonts/figtree.woff2", weight: "400 700", variable: "--font-figtree" });
 
 export const metadata: Metadata = {
   title: { default: `${site.name}: personal trainers at home in ${site.city}`, template: `%s | ${site.name}` },

@@ -33,3 +33,11 @@
     height: 270svh;
   }
 }
+
+/* On a slow connection the page shows before the walk is ready. Keep the room out of the way until then. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+  .stage:not([data-room]) .inside {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

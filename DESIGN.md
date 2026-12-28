@@ -59,6 +59,7 @@ Lines stay under 65 characters. Gujarati words use Baloo Bhai 2.
 | Swing | Door | 900ms | cubic-bezier(.3,1.35,.5,1) |
 | Walk in | Door to living room | tied to scroll | none |
 | Clock | One tick per minute in the 60-minute story | tied to scroll | none |
+| Lift doors | Moving between pages | 480ms | cubic-bezier(.16,1,.3,1) |
 | Badge swing | Trainer badges, once | 1500ms | ease-out |
 
 - Bounce belongs to the mascot, door, bell and trainer badges only. Menus and forms never bounce.

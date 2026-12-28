@@ -7,10 +7,11 @@ import { Questions } from "@/components/questions/questions";
 import { Session } from "@/components/session/session";
 import { TextStrip } from "@/components/text-strip/text-strip";
 import { Trainers } from "@/components/trainers/trainers";
+import { PageTransition } from "@/components/page-transition";
 
 export default function HomePage() {
   return (
-    <>
+    <PageTransition>
       <WalkIn />
       <HowItWorks />
       <TextStrip />
@@ -20,6 +21,6 @@ export default function HomePage() {
       <Plans />
       <Questions />
       <Booking />
-    </>
+    </PageTransition>
   );
 }

@@ -45,7 +45,7 @@ export function Session() {
     let frame = 0;
     const update = () => {
       frame = 0;
-      const stacked = matchMedia("(max-width: 699px)").matches;
+      const stacked = matchMedia("(max-width: 699px) and (orientation: portrait)").matches;
       // The line on the screen that counts as "now".
       const now = stacked ? (clock.current?.getBoundingClientRect().bottom ?? 0) + 140 : innerHeight * 0.56;
       let next = 0;

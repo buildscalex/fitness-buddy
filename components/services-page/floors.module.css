@@ -349,6 +349,8 @@
     gap: 28px;
   }
   .photo {
+    width: min(100%, 440px);
+    max-height: none;
     aspect-ratio: 1 / 0.95;
   }
   .floor[data-look="muscle-strength"] .photo img,
@@ -365,5 +367,24 @@
     height: 88px;
     padding: 13px;
     border-radius: 24px;
+  }
+}
+
+@media (max-width: 359px) {
+  .display {
+    flex-basis: 34px;
+  }
+  .display b {
+    font-size: 1.75rem;
+  }
+  .lift {
+    gap: 2px;
+  }
+  .buttons a {
+    padding-inline: 0;
+  }
+  .buttons i {
+    width: 36px;
+    height: 36px;
   }
 }

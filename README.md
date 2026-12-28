@@ -42,3 +42,20 @@ Open http://localhost:3000
 
 The logo and mascot belong to Fitness Buddy. Fonts: Baloo Bhai 2 and Figtree (SIL Open Font License).
 Components adapted from other libraries are listed in THIRD-PARTY-NOTICES.md.
+
+## Security
+
+What this demo does:
+
+- The booking form checks its answers in the browser and sends or saves nothing. The browser also blocks any form from sending.
+- No cookies, no tracking, no analytics, no outside scripts, no secret keys.
+- Security headers are in next.config.ts. All package versions are locked.
+
+What the real website needs before it takes real bookings:
+
+- Server-side checks, rate limits and spam protection on the booking form.
+- A strict content security policy with nonces, in place of 'unsafe-inline' for scripts.
+- Admin login with strong passwords and two-step sign-in, a private database and backups.
+- A privacy notice and consent that follow India's DPDP rules, with a way to delete someone's details.
+- Payments only through the provider's own checkout page.
+- A full security test before launch, then regular updates.

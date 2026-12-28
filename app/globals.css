@@ -96,3 +96,52 @@
     transition: none !important;
   }
 }
+
+/* Moving between pages: the old page stays behind while the new one opens from the centre. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(.behind) {
+  animation: page-behind 480ms ease-out both;
+}
+
+::view-transition-new(.doors) {
+  animation: page-doors 480ms var(--ease-swap) both;
+}
+
+@keyframes page-behind {
+  to {
+    filter: brightness(0.55);
+  }
+}
+
+@keyframes page-doors {
+  from {
+    clip-path: inset(0 50%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

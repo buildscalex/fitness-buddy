@@ -27,7 +27,7 @@ export function SiteHeader() {
         Concept demo by {site.agency.name}, not the official site
       </p>
       <header className="sticky top-0 z-40 h-0">
-        <div className="relative">
+        <div className="relative" style={{ viewTransitionName: "site-header" }}>
           <div
             aria-hidden
             className={`absolute inset-0 bg-violet shadow-[0_4px_0_var(--color-violet-edge)] transition-opacity duration-200 ${solid ? "opacity-100" : "opacity-0"}`}

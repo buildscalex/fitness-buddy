@@ -137,7 +137,7 @@
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 720px) {
   .plan {
     grid-template-columns: 96px minmax(0, 1fr);
     gap: 18px 16px;
@@ -162,5 +162,27 @@
   .price {
     grid-column: 1 / -1;
     text-align: left;
+  }
+}
+
+@media (max-width: 720px) and (min-width: 480px) {
+  .week {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 359px) {
+  .week {
+    gap: 2px;
+  }
+  .day i {
+    width: 35px;
+    height: 50px;
+    border-radius: 11px;
+  }
+  .day i::before {
+    width: 19px;
+    height: 19px;
   }
 }

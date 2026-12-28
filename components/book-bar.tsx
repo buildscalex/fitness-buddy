@@ -36,7 +36,7 @@ export function BookBar() {
   return (
     <div
       inert={!show}
-      className={`fixed inset-x-0 bottom-0 z-30 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] transition-transform duration-200 ease-swap md:hidden ${show ? "" : "translate-y-[130%]"}`}
+      className={`fixed inset-x-0 bottom-0 z-30 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] transition-transform duration-200 ease-swap md:hidden [@media(max-height:460px)]:hidden ${show ? "" : "translate-y-[130%]"}`}
     >
       <Link href="#book" className="push-button w-full">
         {site.cta.label}

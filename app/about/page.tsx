@@ -5,6 +5,7 @@ import { Locks } from "@/components/about/locks";
 import { Booking } from "@/components/booking/booking";
 import { PageIntro } from "@/components/page-intro";
 import { Trainers } from "@/components/trainers/trainers";
+import { PageTransition } from "@/components/page-transition";
 
 export const metadata: Metadata = {
   title: "About",
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <>
+    <PageTransition>
       <PageIntro title="Getting to the gym was the hard part." className="pb-[clamp(180px,24vw,340px)]!">
         So Fitness Buddy skips it. The trainer comes to you.
       </PageIntro>
@@ -42,6 +43,6 @@ export default function AboutPage() {
       <Locks />
       <Trainers />
       <Booking />
-    </>
+    </PageTransition>
   );
 }

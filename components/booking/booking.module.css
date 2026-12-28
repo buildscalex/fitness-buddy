@@ -1,0 +1,310 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  scroll-margin-top: 40px;
+  background: var(--color-violet);
+  color: #fff;
+}
+
+/* The door light from the hero, calmer and standing still. */
+.light {
+  position: absolute;
+  z-index: -1;
+  left: 25%;
+  bottom: 0;
+}
+
+.light::before,
+.light::after {
+  content: "";
+  position: absolute;
+  inset: -120vmax;
+}
+
+.light::before {
+  background: repeating-conic-gradient(var(--color-violet-bright) 0 9deg, #0000 9deg 20deg);
+  opacity: 0.4;
+}
+
+.light::after {
+  background: radial-gradient(circle, #a562ff, rgb(90 20 200 / 0) 30%);
+  opacity: 0.6;
+}
+
+.wrap {
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.08fr);
+  column-gap: clamp(32px, 6vw, 88px);
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.copy {
+  padding-top: clamp(80px, 10vw, 140px);
+}
+
+.title {
+  max-width: 8ch;
+  font-size: clamp(2.75rem, 6.4vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+}
+
+.lead {
+  max-width: 36ch;
+  margin-top: 18px;
+  font-size: var(--text-lead);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.buddy {
+  position: relative;
+  align-self: end;
+  width: min(92%, 420px);
+  margin-top: 84px;
+}
+
+.buddy img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.section[data-stage="flying"] .buddy img {
+  animation: cheer 700ms 400ms var(--ease-pop) 2;
+  transform-origin: 40% 100%;
+}
+
+.bubble {
+  position: absolute;
+  right: 62%;
+  bottom: 86%;
+  width: max-content;
+  max-width: 200px;
+  padding: 13px 18px 9px;
+  border-radius: 22px 22px 4px 22px;
+  background: #fff;
+  color: var(--color-deep);
+  font: 800 1.25rem/1.1 var(--font-display);
+  transform-origin: 100% 100%;
+  animation: pop 500ms var(--ease-pop);
+}
+
+.panel {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
+  margin-block: clamp(80px, 10vw, 140px);
+  padding: clamp(22px, 3vw, 40px);
+  border-radius: var(--radius-panel);
+  background: #fff;
+  color: var(--color-deep);
+  box-shadow: 0 12px 0 var(--color-violet-edge);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 18px;
+}
+
+.field label,
+.times legend {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  border: 2px solid #8b6bc4;
+  border-radius: var(--radius-input);
+  background: #fff;
+  color: inherit;
+  font: 500 1.0625rem/1.2 var(--font-body);
+}
+
+.field select {
+  appearance: none;
+  padding-right: 44px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%235a14c8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 12px center / 24px no-repeat #fff;
+  cursor: pointer;
+}
+
+.field :is(input, select):hover {
+  border-color: var(--color-violet);
+}
+
+.field :is(input, select)[aria-invalid="true"] {
+  border-color: #b3123f;
+}
+
+.error {
+  margin-top: 6px;
+  color: #b3123f;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.times {
+  margin: 22px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.times div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.times label {
+  position: relative;
+}
+
+.times input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.times span {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  border-radius: var(--radius-input);
+  background: var(--color-mist);
+  font-weight: 600;
+  transition:
+    background-color 200ms ease-out,
+    color 200ms ease-out;
+}
+
+.times input:hover + span {
+  background: #dfd1fb;
+}
+
+.times input:checked + span {
+  background: var(--color-violet);
+  color: #fff;
+}
+
+.times input:focus-visible + span {
+  outline: 3px solid var(--color-deep);
+  outline-offset: 3px;
+}
+
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin: 12px 0 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tick input {
+  appearance: none;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #8b6bc4;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tick input:checked {
+  border-color: var(--color-violet);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.500l4 4 8-9' fill='none' stroke='%23b9f51d' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 22px no-repeat var(--color-violet);
+}
+
+.demo {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.done {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 14px;
+  min-height: 380px;
+}
+
+.done h3 {
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 0.95;
+}
+
+.done h3:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.done p {
+  max-width: 44ch;
+}
+
+.again {
+  min-height: 48px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0);
+  }
+}
+
+@keyframes cheer {
+  40% {
+    transform: rotate(-5deg) translateY(-14px);
+  }
+}
+
+@media (max-width: 820px) {
+  .wrap {
+    grid-template: none / minmax(0, 1fr);
+  }
+  .light {
+    left: 60%;
+    top: 400px;
+    bottom: auto;
+  }
+  /* The buddy looks over the top of the form. */
+  .buddy {
+    justify-self: end;
+    width: min(56vw, 260px);
+    margin: 36px 4vw 0 0;
+  }
+  .bubble {
+    bottom: 58%;
+    right: 88%;
+    max-width: 140px;
+    font-size: 1.125rem;
+  }
+  .panel {
+    grid-area: auto;
+    align-self: auto;
+    margin-block: 0 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}

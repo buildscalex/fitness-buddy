@@ -8,20 +8,29 @@ import { site } from "@/lib/site";
 /** On phones, keeps the booking button in reach once the visitor has seen the living room. */
 export function BookBar() {
   const pathname = usePathname();
-  const [show, setShow] = useState(false);
+  const [seen, setSeen] = useState(false);
+  const [atForm, setAtForm] = useState(false);
+  const show = seen && !atForm;
 
   useEffect(() => {
     const start = document.querySelector("[data-book-bar-from]");
     if (!start) {
-      setShow(false);
+      setSeen(false);
       return;
     }
-    const observer = new IntersectionObserver(([entry]) => setShow(entry.isIntersecting), {
+    const observer = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting), {
       // Counts everything above the screen as visible, so a fast scroll cannot jump past it.
       rootMargin: "100000px 0px -35% 0px",
     });
     observer.observe(start);
-    return () => observer.disconnect();
+    // It steps aside once the form itself is on the screen.
+    const form = document.querySelector("[data-book]");
+    const formObserver = new IntersectionObserver(([entry]) => setAtForm(entry.isIntersecting), { rootMargin: "0px 0px -25% 0px" });
+    if (form) formObserver.observe(form);
+    return () => {
+      observer.disconnect();
+      formObserver.disconnect();
+    };
   }, [pathname]);
 
   return (

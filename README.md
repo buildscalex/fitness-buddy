@@ -24,6 +24,10 @@ Open http://localhost:3000
 | components/services | The six service cards and their moving icons |
 | components/session | The 60-minute story with the clock |
 | components/trainers | Sample trainer badges |
+| components/plans | Sample plans as weeks of doorbells |
+| components/questions | Common questions |
+| components/booking | The booking form (demo, sends nothing) and the Send button |
+| lib/booking.ts | Checks the form answers |
 | lib/services.ts | Names and texts of the services |
 | assets/services | The six service photos (AI-made examples) |
 | assets/story | The five pictures of the 60-minute story |

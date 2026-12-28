@@ -44,6 +44,9 @@
     font-weight: 800;
     text-wrap: balance;
   }
+  p {
+    text-wrap: pretty;
+  }
   :focus-visible {
     outline: 3px solid var(--color-deep);
     outline-offset: 3px;

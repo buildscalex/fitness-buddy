@@ -2,7 +2,7 @@ export const site = {
   name: "Fitness Buddy",
   tagline: "Fitness Comes Home",
   city: "Ahmedabad",
-  cta: { label: "Book my free session", href: "/contact" },
+  cta: { label: "Book my free session", href: "/#book" },
   agency: { name: "BSX Agency", href: "https://buildscalex.in" },
 } as const;
 

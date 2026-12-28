@@ -58,8 +58,10 @@ Lines stay under 65 characters. Gujarati words use Baloo Bhai 2.
 | Pop in | Mascot, speech bubble | 500 to 950ms | cubic-bezier(.2,1.5,.4,1) |
 | Swing | Door | 900ms | cubic-bezier(.3,1.35,.5,1) |
 | Walk in | Door to living room | tied to scroll | none |
+| Clock | One tick per minute in the 60-minute story | tied to scroll | none |
+| Badge swing | Trainer badges, once | 1500ms | ease-out |
 
-- Bounce belongs to the mascot, door and bell only. Menus and forms never bounce.
+- Bounce belongs to the mascot, door, bell and trainer badges only. Menus and forms never bounce.
 - Move with transform and opacity only.
 - No fade-up on every section.
 - Reduced motion: door is already open, room is a still picture.

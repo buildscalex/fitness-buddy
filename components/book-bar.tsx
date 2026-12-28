@@ -16,8 +16,9 @@ export function BookBar() {
       setShow(false);
       return;
     }
-    const observer = new IntersectionObserver(([entry]) => setShow(entry.isIntersecting || entry.boundingClientRect.top < 0), {
-      rootMargin: "0px 0px -35% 0px",
+    const observer = new IntersectionObserver(([entry]) => setShow(entry.isIntersecting), {
+      // Counts everything above the screen as visible, so a fast scroll cannot jump past it.
+      rootMargin: "100000px 0px -35% 0px",
     });
     observer.observe(start);
     return () => observer.disconnect();

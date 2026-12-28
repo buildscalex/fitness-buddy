@@ -1,0 +1,42 @@
+/* The band sits on the seam between the white section and the violet one. */
+.holder {
+  position: relative;
+  z-index: 2;
+  overflow: clip;
+  overflow-clip-margin: 0;
+  padding-block: 3vw;
+  background: linear-gradient(#fff 50%, var(--color-violet) 50%);
+}
+
+.band {
+  margin-inline: -2vw;
+  padding-block: clamp(12px, 1.6vw, 24px) clamp(6px, 0.9vw, 14px);
+  background: var(--color-lime);
+  color: var(--color-deep);
+  transform: rotate(-1.6deg);
+}
+
+.row,
+.unit,
+.word {
+  display: flex;
+  align-items: center;
+}
+
+.row {
+  width: max-content;
+}
+
+.word {
+  gap: 0.35em;
+  padding-right: 0.35em;
+  font: 800 clamp(2.5rem, 6.4vw, 6rem) / 1 var(--font-display);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.icon {
+  width: 0.95em;
+  margin-top: -0.12em;
+  color: var(--color-violet);
+}

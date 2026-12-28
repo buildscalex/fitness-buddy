@@ -18,7 +18,7 @@ export function SiteFooter() {
           </ul>
         </nav>
         <p className="w-full text-[0.9375rem] text-mist">
-          Concept demo. The {site.name} name, logo and mascot belong to their owner. Designed by{" "}
+          Concept demo. The {site.name} name, logo and mascot belong to their owner. The people in the photos are AI-made examples, not real trainers or clients. Designed by{" "}
           <a href={site.agency.href} className="font-semibold underline underline-offset-4">
             {site.agency.name}
           </a>

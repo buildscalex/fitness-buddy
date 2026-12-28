@@ -19,8 +19,17 @@ Open http://localhost:3000
 | components/hero | The doorbell |
 | components/home | The scroll that walks through the door |
 | components/living-room | The 3D room (room-scene.ts) and the goal picker |
+| components/how-it-works | The three steps and the travelling buddy |
+| components/text-strip | The moving band of text |
+| components/services | The six service cards and their moving icons |
+| components/session | The 60-minute story with the clock |
+| components/trainers | Sample trainer badges |
+| lib/services.ts | Names and texts of the services |
+| assets/services | The six service photos (AI-made examples) |
+| assets/story | The five pictures of the 60-minute story |
 | assets | Logo, mascot and still pictures of the room |
 | lib/site.ts | Site name, menu links, button text |
 | DESIGN.md | Design rules |
 
 The logo and mascot belong to Fitness Buddy. Fonts: Baloo Bhai 2 and Figtree (SIL Open Font License).
+Components adapted from other libraries are listed in THIRD-PARTY-NOTICES.md.
